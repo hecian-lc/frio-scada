@@ -1,4 +1,5 @@
 import { Icono } from './Icono'
+import SimboloEstado from './SimboloEstado'
 import { Button } from './ui/button'
 import { estadoEquipo, faltanMin } from '../lib/frases'
 import { num, txt } from '../lib/camaras'
@@ -19,7 +20,9 @@ export default function TarjetaEquipo({ estado, cam, g, hayDatos, atenuado, perm
   return (
     <div className={cn('min-w-0 rounded-lg border border-linea bg-panel p-3.5 shadow-tarjeta', atenuado && 'opacity-[.55] grayscale-[.6]')}>
       <div className="flex items-center gap-2.5">
-        {eq
+        {eq?.simbolo
+          ? <span className="inline-grid h-[38px] w-[38px] shrink-0 place-items-center"><SimboloEstado prioridad={eq.simbolo} tamano={20} aria-hidden="true" /></span>
+          : eq
           ? <span className="inline-grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full" style={{ background: eq.color, color: eq.sobre, border: eq.borde ? `1px solid ${eq.borde}` : undefined }}><Icono nombre={eq.icono} size={22} /></span>
           : <span className="h-[38px] w-[38px] shrink-0 animate-pulse rounded-full bg-fila-total" />}
         <div className="min-w-0 leading-tight">

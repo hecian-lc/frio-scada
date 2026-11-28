@@ -4,7 +4,7 @@
    (--estado-*) significan una sola cosa cada uno y no se usan para botones, gráficos ni marca.
    Marca HECIAN LC v0.1.0 (2026-11-26, piloto): marco y menú en negro mate, acción en azul profundo (claro) y cian
    (oscuro), foco cian oscuro. Las variables --hlc-* de src/marca/ se conectan acá abajo («Puente con la marca»).
-   Los colores de estado y de los equipos no cambian.
+   Los colores de los equipos no cambian; los de estado vienen de src/marca/hecian-estados.css (símbolos unificados).
    Nivel de color 2 (decisión del 2026-11-09): el tono de marca va en el marco, la interacción y las series
    de los gráficos; suelo y paneles con un tinte apenas de ese tono. Estos valores son los del monitor de energía
    (azul de Tecno Electric, marco #12305A y acción #1F5FAF): en otro proyecto se cambia el tono y se mantienen
@@ -68,16 +68,17 @@
   --relleno-3: #9CC3EB;
   --relleno-4: #CFDCEA;
 
-  /* estados: los únicos colores fuertes */
-  --estado-alta: #E5484D;
-  --estado-alta-sobre: #FFFFFF;    /* el «1» sobre el cuadrado relleno */
-  --estado-media: #D96A00;
-  --estado-media-trazo: #B35600;   /* contorno de la media reconocida o normalizada */
-  --estado-baja: #E2B100;
-  --estado-baja-trazo: #8F7000;
-  --estado-invalido: #6A3FA0;      /* sin comunicación, dato viejo, fuera del rango del instrumento, N/D */
-  --estado-contorno: #1D2228;      /* contorno de los rellenos naranja y amarillo (3:1 sobre el panel) */
-  --estado-sobre: #1D2228;         /* el «2» y el «3» */
+  /* estados: los únicos colores fuertes. Vienen de los símbolos unificados de la marca (src/marca/hecian-estados.css,
+     claro, oscuro e impresión); acá solo se les da el nombre corto que usan Tailwind y los componentes viejos. */
+  --estado-alta: var(--hlc-estado-alta);
+  --estado-alta-sobre: var(--hlc-estado-alta-num);      /* el «1» sobre el cuadrado relleno */
+  --estado-media: var(--hlc-estado-media);
+  --estado-media-trazo: var(--hlc-estado-media-trazo);  /* contorno de la media reconocida o normalizada */
+  --estado-baja: var(--hlc-estado-baja);
+  --estado-baja-trazo: var(--hlc-estado-baja-trazo);
+  --estado-invalido: var(--hlc-estado-invalido);        /* sin comunicación, dato viejo, fuera del rango del instrumento, N/D */
+  --estado-contorno: var(--hlc-estado-contorno);        /* contorno de los rellenos naranja y amarillo */
+  --estado-sobre: var(--hlc-estado-media-num);          /* el «2» y el «3» */
 
   /* equipos (proyecto frio-scada) */
   --eq-frio: #1F5FAF; --eq-desc: #138A8A; --eq-escurre: #9CC3EB; --eq-escurre-borde: #1F5FAF; --eq-manual: #5C7591;
@@ -114,8 +115,8 @@
   color-scheme: light;
 }
 
-/* Tema oscuro (provisorio, mismos papeles). Los colores de estado se redefinen para seguir llegando a 3:1 como
-   objeto gráfico y a 4,5:1 como texto sobre el panel oscuro; el «1» va oscuro sobre el rojo claro. */
+/* Tema oscuro (provisorio, mismos papeles). Los colores de estado los cambia src/marca/hecian-estados.css con el
+   mismo data-theme (y el «1» va oscuro sobre el rojo claro). */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --marco: #121417; --marco-2: #23272B; --marco-texto: #E6EDF6; --marco-texto-2: #9FB4CF; --marco-linea: #6B7177; --marco-foco: #6FB2F5; --marco-invalido: #C7AEF5;
@@ -128,8 +129,6 @@
     --rango: #3D5677; --rango-fondo: #1E3138;
     --serie-1: #6FA8EE; --serie-2: #3DBDB5; --serie-3: #A3B4CA; --serie-4: #C9DCF3;
     --relleno-1: #5B95DD; --relleno-2: #2E8D87; --relleno-3: #2D5A8E; --relleno-4: #34475E;
-    --estado-alta: #E5484D; --estado-alta-sobre: #FFFFFF; --estado-media: #F28C28; --estado-media-trazo: #F28C28;
-    --estado-baja: #E8C547; --estado-baja-trazo: #E8C547; --estado-invalido: #B99AF0; --estado-contorno: #0A1A31; --estado-sobre: #0A1A31;
     --eq-frio: #5B95DD; --eq-desc: #2E9C95; --eq-escurre: #2D5A8E; --eq-escurre-borde: #5B95DD; --eq-manual: #7A8FA8;
     --eq-sobre: #0A1A31; --eq-sobre-claro: #E6EDF6;
     --linea-boton: #3A4A60; --alta-suave: #3A1A1D; --alta-texto: #FFA3A6; --alta-borde: #7A2E31; --ok-suave: #12301F; --ok-texto: #7FD8A4; --aviso-suave: #33260F; --aviso-borde: #8A6420; --aviso-texto: #F2C46D; --eq-apagado: #2A3646; --navegador-texto: #B8C8DD; --sombra-tarjeta: none;
@@ -147,8 +146,6 @@
   --rango: #3D5677; --rango-fondo: #1E3138;
   --serie-1: #6FA8EE; --serie-2: #3DBDB5; --serie-3: #A3B4CA; --serie-4: #C9DCF3;
   --relleno-1: #5B95DD; --relleno-2: #2E8D87; --relleno-3: #2D5A8E; --relleno-4: #34475E;
-  --estado-alta: #E5484D; --estado-alta-sobre: #FFFFFF; --estado-media: #F28C28; --estado-media-trazo: #F28C28;
-  --estado-baja: #E8C547; --estado-baja-trazo: #E8C547; --estado-invalido: #B99AF0; --estado-contorno: #0A1A31; --estado-sobre: #0A1A31;
   --eq-frio: #5B95DD; --eq-desc: #2E9C95; --eq-escurre: #2D5A8E; --eq-escurre-borde: #5B95DD; --eq-manual: #7A8FA8;
   --eq-sobre: #0A1A31; --eq-sobre-claro: #E6EDF6;
   --linea-boton: #3A4A60; --alta-suave: #3A1A1D; --alta-texto: #FFA3A6; --alta-borde: #7A2E31; --ok-suave: #12301F; --ok-texto: #7FD8A4; --aviso-suave: #33260F; --aviso-borde: #8A6420; --aviso-texto: #F2C46D; --eq-apagado: #2A3646; --navegador-texto: #B8C8DD; --sombra-tarjeta: none;
@@ -193,8 +190,6 @@ body {
     --accion: #1F3A68; --rango: #BFD6EE; --rango-fondo: #E6F1F0;
     --serie-1: #1F5FAF; --serie-2: #138A8A; --serie-3: #5C7591; --serie-4: #0B3B6E;
     --relleno-1: #1F5FAF; --relleno-2: #6FB3AE; --relleno-3: #9CC3EB; --relleno-4: #CFDCEA;
-    --estado-alta: #E5484D; --estado-alta-sobre: #FFFFFF; --estado-media: #D96A00; --estado-media-trazo: #B35600;
-    --estado-baja: #E2B100; --estado-baja-trazo: #8F7000; --estado-invalido: #6A3FA0; --estado-contorno: #1D2228; --estado-sobre: #1D2228;
     --eq-frio: #1F5FAF; --eq-desc: #138A8A; --eq-escurre: #9CC3EB; --eq-escurre-borde: #1F5FAF; --eq-manual: #5C7591;
     --eq-sobre: #FFFFFF; --eq-sobre-claro: #0B3B6E;
     --navegador: #0F2A4D; --linea-boton: #D5DBE4; --alta-suave: #FDECEC; --alta-texto: #B42318; --alta-borde: #F3B8B5; --ok-suave: #EAF7EF; --ok-texto: #17663A; --aviso-suave: #FFF7E6; --aviso-borde: #F2C46D; --aviso-texto: #5C3A00; --eq-apagado: #E4E8EE; --navegador-texto: #C9D8EC; --sombra-tarjeta: none;

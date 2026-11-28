@@ -10,7 +10,7 @@ for (const tema of ['claro', 'oscuro'] as const) {
       expect(contraste(t['--texto-2'], t['--panel'])).toBeGreaterThanOrEqual(4.5)
     })
     it('rellenos fuertes ≥ 3 contra panel', () => {
-      for (const k of ['--eq-frio', '--eq-desc', '--eq-manual', '--estado-alta', '--estado-invalido']) {
+      for (const k of ['--eq-frio', '--eq-desc', '--eq-manual']) {
         expect(contraste(t[k], t['--panel'])).toBeGreaterThanOrEqual(3)
       }
     })
@@ -61,4 +61,22 @@ describe('tokens alineados con la marca', () => {
   const pares = [['--accion', '--hlc-accion'], ['--accion-hover', '--hlc-accion-hover'], ['--accion-activo', '--hlc-accion-activo'], ['--accion-texto', '--hlc-accion-texto'], ['--foco', '--hlc-foco']]
   it('claro', () => { for (const [k, h] of pares) expect(TOKENS.claro[k]).toBe(valor(claro, h)) })
   it('oscuro', () => { for (const [k, h] of pares) expect(TOKENS.oscuro[k]).toBe(valor(oscuro, h)) })
+})
+
+// Símbolos de estado unificados (src/marca/hecian-estados.css): alta e invalido llegan a 3:1 sobre el panel de cada tema
+describe('colores de estado de la marca sobre el panel', () => {
+  const css = readFileSync(new URL('../marca/hecian-estados.css', import.meta.url), 'utf8')
+  const valor = (bloque: string, k: string) => bloque.match(new RegExp(`${k}:\\s*(#[0-9A-Fa-f]{6})`))![1]
+  const claro = css.slice(css.indexOf(':root {'), css.indexOf('@media'))
+  const oscuro = css.slice(css.indexOf(':root[data-theme="dark"]'), css.indexOf('@media print'))
+  for (const [tema, bloque] of [['claro', claro], ['oscuro', oscuro]] as const) {
+    it(tema, () => {
+      for (const k of ['--hlc-estado-alta', '--hlc-estado-invalido']) expect(contraste(valor(bloque, k), TOKENS[tema]['--panel'])).toBeGreaterThanOrEqual(3)
+    })
+  }
+  it('tokens.css no redefine los colores de estado: los toma de la marca', () => {
+    const tokens = readFileSync(new URL('./tokens.css', import.meta.url), 'utf8')
+    expect(tokens).not.toMatch(/--estado-[a-z-]+:\s*#/)
+    expect(tokens).toContain('--estado-alta: var(--hlc-estado-alta)')
+  })
 })

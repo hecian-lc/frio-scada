@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { cn } from '@/lib/utils'
+import SimboloEstado from '../SimboloEstado'
 
 export interface ItemSegmentado { id: string; label: string; to?: string; marca?: boolean }
 
@@ -25,7 +26,7 @@ export function Segmentado({ items, activo, onCambio, grande, 'aria-label': etiq
           grande ? 'md:h-[40px] text-lg' : 'md:h-[30px] text-sm',
           on ? 'bg-panel font-semibold shadow-tarjeta' : 'text-texto-2'
         )
-        const contenido = <>{it.label}{it.marca && <span aria-label="con alarma" className="h-2 w-2 rounded-full bg-estado-alta" />}</>
+        const contenido = <>{it.label}{it.marca && <SimboloEstado prioridad="alta" tamano={12} titulo="con alarma" />}</>
         return it.to
           ? <Link key={it.id} to={it.to} className={cls} aria-current={on ? 'page' : undefined}>{contenido}</Link>
           : <button key={it.id} type="button" role="tab" aria-selected={on} className={cls} onClick={() => onCambio?.(it.id)}>{contenido}</button>

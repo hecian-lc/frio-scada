@@ -39,10 +39,14 @@ const fila: FilaDescongelado = { camara: 'C4', horario: 'H1', etapa: 1, grupos: 
 describe('frases', () => {
   test('estadoEquipo FRIO', () => expect(estadoEquipo(E({ 'C4.G1.estado': 'FRIO' }), 'C4', 1)).toMatchObject({ texto: 'Enfriando', color: 'var(--eq-frio)', icono: 'frio' }))
   test('estadoEquipo sin dato o desconocido', () => {
-    const sd = { clave: 'sin-datos', texto: 'Sin datos', color: 'var(--estado-invalido)', icono: 'sin-datos', sobre: 'var(--estado-alta-sobre)' }
+    const sd = { clave: 'sin-datos', texto: 'Sin datos', color: 'var(--estado-invalido)', icono: 'sin-datos', sobre: 'var(--estado-alta-sobre)', simbolo: 'invalido' }
     expect(estadoEquipo(fxVacio, 'C4', 1)).toEqual(sd)
     expect(estadoEquipo(E({ 'C4.G1.estado': 7 }), 'C4', 1)).toEqual(sd)
     expect(estadoEquipo(E({ 'C4.G1.estado': 'DESHABILITADO' }), 'C4', 1).texto).toBe('Apagado')
+  })
+  test('estadoEquipo: solo la alarma y la falta de dato llevan símbolo de estado', () => {
+    expect(estadoEquipo(E({ 'C4.G1.estado': 'ALARMA RES' }), 'C4', 1).simbolo).toBe('alta')
+    for (const s of ['FRIO', 'DESCONGELANDO', 'ESCURRIENDO', 'MANUAL', 'DESHABILITADO']) expect(estadoEquipo(E({ 'C4.G1.estado': s }), 'C4', 1).simbolo).toBeUndefined()
   })
   test('faltanMin por equipo: misma etapa', () => {
     const e = { ...fx4desc, 'C4.G2.min_descongelado': 4, 'C4.G4.min_descongelado': 4, 'C4.G6.min_descongelado': 3, 'C4.G8.min_descongelado': 4 }

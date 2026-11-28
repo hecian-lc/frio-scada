@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
-import { Check } from 'lucide-react'
 import { Filtros, SinDatos, type Rango } from '../components/Filtros'
 import { useDatos, hoy } from '../lib/useDatos'
 import { useCamarasStore } from '../store/camaras'
@@ -20,7 +19,7 @@ import MarcaAlarma from '../components/MarcaAlarma'
 import MarcaSinDatos from '../components/MarcaSinDatos'
 import { COLOR_TRAMO } from '../lib/paginaCamara'
 import BotonVisto from '../components/BotonVisto'
-import { useVistas } from '../lib/vistas'
+import { useVistas, vistoDe } from '../lib/vistas'
 
 const PESTANAS = [
   { id: 'descongelados', label: 'Descongelados' },
@@ -39,7 +38,7 @@ function Etiqueta({ etiqueta }: { etiqueta: string }) {
   const color = COLOR_BADGE[etiqueta]
   return (
     <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs">
-      {etiqueta === 'no se hizo' ? <MarcaAlarma size={14} /> : etiqueta === 'sin datos' ? <MarcaSinDatos size={14} /> : color ? <span className="h-2.5 w-2.5" style={{ background: color }} /> : null}
+      {etiqueta === 'no se hizo' ? <MarcaAlarma size={12} /> : etiqueta === 'sin datos' ? <MarcaSinDatos size={12} /> : color ? <span className="h-2.5 w-2.5" style={{ background: color }} /> : null}
       {etiqueta}
     </span>
   )
@@ -124,16 +123,16 @@ export default function Historial({ fija }: { fija?: 'alarmas' | 'eventos' }) {
       {fija && <div className="md:hidden"><Segmentado aria-label="Alarmas o eventos" activo={fija} items={PESTANAS_FIJAS.map(p => ({ id: p.id, label: p.label, to: `/${p.id}` }))} /></div>}
       <Filtros r={r} set={setR} />
       {pestana === 'alarmas' && (!fresco || !estado
-        ? <div className="flex items-center gap-2 rounded-lg border border-linea bg-panel px-[18px] py-3 text-sm text-estado-invalido shadow-tarjeta"><MarcaSinDatos />Sin datos del PLC</div>
+        ? <div className="flex items-center gap-2 rounded-lg border border-linea bg-panel px-[18px] py-3 text-sm hlc-texto-invalido shadow-tarjeta"><MarcaSinDatos />Sin datos del PLC</div>
         : activas.length === 0
-          ? <div className="flex items-center gap-2 rounded-lg border border-linea bg-panel px-[18px] py-3 font-semibold text-ok-texto shadow-tarjeta"><Check size={20} aria-hidden="true" />Sin alarmas activas</div>
+          ? <div className="rounded-lg border border-linea bg-panel px-[18px] py-3 text-texto-2 shadow-tarjeta">Sin alarmas activas</div>
           : <ul role="alert" className="space-y-2 rounded-lg border border-alta-borde bg-alta-suave px-[18px] py-3 shadow-tarjeta">
-              {grupos.map(a => <li key={a.clave} className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-                <MarcaAlarma /><b className="text-estado-alta">{a.titulo}</b>
-                                {cargado && finHoy && (!r.camara || a.camara === r.camara) && <span className="font-mono text-xs text-texto-2">{a.desde ? `desde ${dia(a.desde).slice(0, 5)} ${hm(a.desde)}` : 'desde antes de este período'}</span>}
+              {grupos.map(a => { const visto = !!vistoDe(vistas, a.claves); return <li key={a.clave} className={`flex flex-wrap items-center gap-x-2 gap-y-1 text-sm ${visto ? '' : 'hlc-alarma--sin-reconocer'}`}>
+                <MarcaAlarma variante={visto ? 'reconocida' : 'sin-reconocer'} /><span className="hlc-texto-alta">{a.titulo}</span>
+                                {cargado && finHoy && (!r.camara || a.camara === r.camara) && <span className="font-mono text-xs font-normal text-texto-2">{a.desde ? `desde ${dia(a.desde).slice(0, 5)} ${hm(a.desde)}` : 'desde antes de este período'}</span>}
                 <BotonVisto claves={a.claves} vistas={vistas} marcar={marcar} texto={a.titulo} />
-                <div className="basis-full"><QueHacer clave={a.claves[0]} /></div>
-              </li>)}
+                <div className="basis-full font-normal"><QueHacer clave={a.claves[0]} /></div>
+              </li> })}
             </ul>)}
       <Panel titulo={TITULO[pestana] ?? 'Historial'}>
         {cargando && !data ? <div className="py-8 text-center text-sm text-texto-2">Cargando…</div> : <>
@@ -170,7 +169,7 @@ export default function Historial({ fija }: { fija?: 'alarmas' | 'eventos' }) {
                 <div className="min-w-0 flex-1 text-sm">{f.frase}
                   <div className="text-xs text-texto-2">{f.maniobra ? 'Maniobra desde el portal · ' : /^C\d/i.test(f.texto) ? `${nombreCamara(f.texto.slice(0, 2).toUpperCase())} · ` : ''}{dia(f.ts)}</div>
                 </div>
-                {f.sigue && <b className="whitespace-nowrap text-xs text-estado-alta">Sigue activo</b>}
+                {f.sigue && <b className="hlc-texto-alta whitespace-nowrap text-xs">Sigue activo</b>}
               </Fila>
             ))}
           </ul>

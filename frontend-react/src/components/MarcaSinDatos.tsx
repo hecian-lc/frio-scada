@@ -1,6 +1,6 @@
-import { Icono } from './Icono'
+import SimboloEstado from './SimboloEstado'
 
-// Cuadrado violeta con "?": la única marca de dato que falta
+// Marca de dato que falta (sin comunicación, dato viejo, N/D): el símbolo «invalido» de la marca HECIAN LC (círculo violeta «?»)
 export default function MarcaSinDatos({ size = 16 }: { size?: number }) {
-  return <span aria-hidden className="inline-flex shrink-0 items-center justify-center bg-estado-invalido text-estado-alta-sobre" style={{ width: size, height: size }}><Icono nombre="sin-datos" size={size - 4} /></span>
+  return <SimboloEstado prioridad="invalido" tamano={size} aria-hidden="true" className="shrink-0" />
 }

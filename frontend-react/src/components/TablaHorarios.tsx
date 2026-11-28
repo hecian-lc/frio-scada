@@ -17,7 +17,7 @@ export default function TablaHorarios({ estado, cam, horarios, sinDatos }: { est
     const m = txt(estado, `${cam}.H${h}.etapa${i}_min`)
     return estado && num(estado, `${cam}.H${h}.etapa${i}_habilitada`) === 1 && m !== '' ? `${m} min` : '—'
   }
-  const tono = (e: EstadoHorario) => e === 'en curso' || e === 'próximo' || e === 'pendiente' ? 'accion' : e === 'solapado' || e === 'mal configurado' ? 'aviso' : 'neutro'
+  const tono = (e: EstadoHorario) => e === 'en curso' || e === 'próximo' || e === 'pendiente' ? 'accion' : 'neutro'
   const texto = (e: EstadoHorario) => e === 'próximo' || e === 'pendiente' ? 'programado' : e === 'solapado' || e === 'mal configurado' ? 'revisar' : e
   return (
     <Panel titulo="Descongelados de hoy">

@@ -124,7 +124,7 @@ function Marco() {
     <div className="flex h-screen overflow-hidden bg-suelo supports-[height:100dvh]:h-dvh md:grid md:grid-cols-[auto_1fr]">
       <NavegadorPc compacto={compacto} sinVer={alarmas.sinVer.length} />
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <BarraApp compacto={compacto} alternarMenu={alternarMenu} alarmas={alarmas.grupos.length} />
+        <BarraApp compacto={compacto} alternarMenu={alternarMenu} alarmas={alarmas.grupos.length} sinVer={alarmas.sinVer.length} />
         <AvisoConexion />
         <AvisoAlarmaCelular alarmas={alarmas} />
         <main className="min-w-0 flex-1 overflow-auto p-3 md:p-6 md:px-8">

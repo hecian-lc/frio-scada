@@ -30,3 +30,31 @@ describe('marca HECIAN LC v0.2.0', () => {
     }
   })
 })
+
+// Símbolos de estado unificados (repo de marca, estados/): copia sin cambios, importada una vez y sin los símbolos viejos
+describe('símbolos de estado unificados HECIAN LC', () => {
+  it('los archivos copiados son los generados por estados/fuente/generar.py', () => {
+    expect(leer('./hecian-estados.css')).toContain('generado por estados/fuente/generar.py')
+    expect(leer('./hecian-estados.js')).toContain('generado por estados/fuente/generar.py')
+    expect(existsSync(new URL('./hecian-estados.d.ts', import.meta.url))).toBe(true)
+  })
+  it('el CSS de estados se importa en main.tsx, después de los botones y antes de los tokens', () => {
+    const main = leer('../main.tsx')
+    const i = main.indexOf("import './marca/hecian-estados.css'")
+    expect(i).toBeGreaterThan(main.indexOf("import './marca/hecian-botones.css'"))
+    expect(i).toBeLessThan(main.indexOf("import './hmi/tokens.css'"))
+  })
+  it('las marcas de alarma y de dato que falta usan los símbolos de la marca', () => {
+    expect(leer('../components/MarcaAlarma.tsx')).toContain('prioridad="alta"')
+    expect(leer('../components/MarcaSinDatos.tsx')).toContain('prioridad="invalido"')
+  })
+  it('no queda el cuadrado «!» propio ni el verde de «todo bien»', () => {
+    for (const f of ['../components/TarjetaAlarma.tsx', '../components/marco/AvisoAlarmaCelular.tsx', '../components/PanelAlarmas.tsx', '../views/Historial.tsx',
+      '../components/marco/BarraEstado.tsx', '../components/marco/BarraApp.tsx', '../components/Navegacion.tsx', '../components/ui/segmentado.tsx']) {
+      const src = leer(f)
+      expect(src, f).not.toMatch(/bg-estado-alta[^"]*">!</)
+      expect(src, f).not.toContain('rounded-full bg-estado-alta')
+      expect(src, f).not.toMatch(/text-ok-texto|bg-ok-texto|tono="ok"/)
+    }
+  })
+})

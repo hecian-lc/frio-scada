@@ -79,7 +79,7 @@ export default function Camara() {
           {sinDatos && <span className="text-sm text-texto-2">{sinConexion()}</span>}
         </div>
         <div className="ml-auto flex items-center gap-2">
-          {badge && <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-alta-texto"><MarcaAlarma />{badge.t}</span>}
+          {badge && <span className="hlc-estado hlc-texto-alta text-sm font-semibold"><MarcaAlarma />{badge.t}</span>}
           {admin && <span data-tour="cam-ajustes"><Button variant="outline" className="max-md:min-h-[44px]" onClick={() => setAjustes(true)}>Ajustes</Button></span>}
         </div>
         {admin && ajustes && <AjustesCamara cam={cam} onCerrar={() => setAjustes(false)} />}
