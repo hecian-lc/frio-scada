@@ -14,6 +14,7 @@ import '@fontsource/jetbrains-mono/400.css'
 import '@fontsource/jetbrains-mono/500.css'
 import './marca/colores.css'          // HECIAN LC marca v0.1.0: antes que los tokens, que la conectan con el portal
 import './marca/hecian-botones.css'
+import './marca/hecian-estados.css'    // símbolos de estado unificados (alarmas y calidad del dato)
 import './hmi/tokens.css'
 import './index.css'
 

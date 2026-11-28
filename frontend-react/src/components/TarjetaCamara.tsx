@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Icono } from './Icono'
+import SimboloEstado from './SimboloEstado'
 import { Panel } from './Panel'
 import { Pastilla } from './ui/pastilla'
 import { useCamarasStore } from '../store/camaras'
@@ -29,7 +30,7 @@ export default function TarjetaCamara({ cam, filas }: { cam: string; filas: Fila
       accion={<>
         {atenuado && ts && <Pastilla tono="neutro">Último dato {hhmm(ts)}</Pastilla>}
         {modo && <Pastilla tono="neutro">{modo}</Pastilla>}
-        {nAl > 0 && <Pastilla tono="alta">{nAl} {nAl === 1 ? 'alarma' : 'alarmas'}</Pastilla>}
+        {nAl > 0 && <span className="hlc-estado hlc-texto-alta text-sm font-semibold"><SimboloEstado prioridad="alta" aria-hidden="true" />{nAl} {nAl === 1 ? 'alarma' : 'alarmas'}</span>}
         <Link to={`/camara/${cam}`} className="toque ml-1 inline-flex items-center text-sm font-semibold text-accion">Ver cámara</Link>
       </>}>
       {incompatible && <p className="mb-2 text-sm text-texto-2">El PLC tiene un programa viejo</p>}
@@ -39,7 +40,9 @@ export default function TarjetaCamara({ cam, filas }: { cam: string; filas: Fila
           const eq = estadoEquipo(estado!, cam, g)
           return (
             <div key={g} className="flex flex-col items-center gap-1 rounded-[10px] bg-fila-total px-1 py-2 text-center">
-              <span className="inline-grid h-8 w-8 shrink-0 place-items-center rounded-full" style={{ background: eq.color, color: eq.sobre, border: eq.borde ? `1px solid ${eq.borde}` : undefined }}><Icono nombre={eq.icono} size={18} /></span>
+              {eq.simbolo
+                ? <span className="inline-grid h-8 w-8 shrink-0 place-items-center"><SimboloEstado prioridad={eq.simbolo} tamano={20} aria-hidden="true" /></span>
+                : <span className="inline-grid h-8 w-8 shrink-0 place-items-center rounded-full" style={{ background: eq.color, color: eq.sobre, border: eq.borde ? `1px solid ${eq.borde}` : undefined }}><Icono nombre={eq.icono} size={18} /></span>}
               <div className="min-w-0 max-w-full text-xs leading-tight" title={`Equipo ${g}: ${eq.texto}`}><div className="truncate font-semibold">Equipo {g}</div><div className="truncate text-texto-2">{eq.texto}</div></div>
             </div>
           )

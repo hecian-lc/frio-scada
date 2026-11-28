@@ -25,7 +25,9 @@ export function estadoEquipo(estado: Estado, c: string, g: number) {
   const k = txt(estado, `${c}.G${g}.estado`)
   const clave = (k !== 'sin-datos' && k in EQUIPO ? k : 'sin-datos') as ClaveEstado
   const c2 = clave === 'sin-datos' ? COLOR_SIN_DATOS : colorEstadoGrupo(clave)
-  return { clave, ...EQUIPO[clave], color: c2.fondo, borde: c2.borde, sobre: c2.texto }
+  // simbolo: la alarma y la falta de dato se dibujan con los símbolos unificados de la marca, no con el círculo del equipo
+  const simbolo: 'alta' | 'invalido' | undefined = clave === 'ALARMA RES' ? 'alta' : clave === 'sin-datos' ? 'invalido' : undefined
+  return { clave, ...EQUIPO[clave], color: c2.fondo, borde: c2.borde, sobre: c2.texto, simbolo }
 }
 
 const gruposEn = (e: Estado, c: string, clave: ClaveEstado) => GRUPOS.filter(g => estadoEquipo(e, c, g).clave === clave)

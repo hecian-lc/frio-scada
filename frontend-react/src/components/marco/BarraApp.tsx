@@ -11,9 +11,10 @@ import { useBrandingStore } from '../../store/branding'
 import { useCamarasStore } from '../../store/camaras'
 import { Pastilla } from '../ui/pastilla'
 import { Button } from '../ui/button'
+import SimboloEstado from '../SimboloEstado'
 
 // Encabezado: 72 px en la computadora, con el único título de la pantalla y el estado general; 60 px en negro mate en el celular.
-export default function BarraApp({ compacto, alternarMenu, alarmas }: { compacto: boolean; alternarMenu: () => void; alarmas: number }) {
+export default function BarraApp({ compacto, alternarMenu, alarmas, sinVer = alarmas }: { compacto: boolean; alternarMenu: () => void; alarmas: number; sinVer?: number }) {
   const { theme, toggle } = useTheme()
   const ahora = useNow(1000)
   const logout = useAuthStore(s => s.logout)
@@ -57,8 +58,10 @@ export default function BarraApp({ compacto, alternarMenu, alarmas }: { compacto
         <div className="text-sm text-texto-2">{fechaDia(ahora)}</div>
       </div>
       <div className="flex shrink-0 items-center gap-3">
-        {alarmas > 0 && <Link to="/alarmas" className="rounded-full"><Pastilla tono="alta">{textoAlarmas(alarmas)}</Pastilla></Link>}
-        {enLinea ? <Pastilla tono="ok">PLC en línea ·&nbsp;<span className="font-mono">{hhmmss(ts)}</span></Pastilla> : <Pastilla tono="neutro">{textoPlc}</Pastilla>}
+        {/* alarmas: símbolo alta (relleno si queda alguna sin ver); PLC en línea es lo normal: sin color. Sin conexión: símbolo violeta */}
+        {alarmas > 0 && <Link to="/alarmas" className="hlc-estado hlc-texto-alta text-sm font-semibold"><SimboloEstado prioridad="alta" variante={sinVer > 0 ? 'sin-reconocer' : 'reconocida'} aria-hidden="true" />{textoAlarmas(alarmas)}</Link>}
+        {enLinea ? <Pastilla tono="neutro">PLC en línea ·&nbsp;<span className="font-mono">{hhmmss(ts)}</span></Pastilla>
+          : <Pastilla tono="neutro" className="gap-1.5">{tipo !== 'nunca' || mostrarAviso(tipo, montadoEn, ahora) ? <SimboloEstado prioridad="invalido" tamano={12} aria-hidden="true" /> : null}{textoPlc}</Pastilla>}
         <span className="hidden font-mono text-lg lg:inline" title="Hora de planta">{hhmmss(ahora)}</span>
         <div className="flex items-center">
           <Button type="button" variant="ghost" size="icon" onClick={toggle} title={tituloTema} aria-label={tituloTema}>

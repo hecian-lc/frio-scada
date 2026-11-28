@@ -4,11 +4,9 @@ import type { AlarmasActivas } from '../../lib/useAlarmasActivas'
 import BotonVisto from '../BotonVisto'
 import ContactoGuardia from '../ContactoGuardia'
 import QueHacer from '../QueHacer'
+import SimboloEstado from '../SimboloEstado'
 
 const desdeTexto = (d: number | null | undefined) => (d === undefined ? '' : d === null ? 'desde antes de hoy' : `desde ${hhmm(d)}`)
-
-// Cuadrado rojo "!" de alarma activa
-const CuadroAlarma = () => <span aria-hidden="true" className="inline-grid h-[30px] w-[30px] shrink-0 place-items-center rounded-[8px] bg-estado-alta text-base font-bold text-estado-alta-sobre">!</span>
 
 // Celular: con una alarma activa sin ver, tarjeta arriba de todo (en el flujo, no tapa el contenido).
 export default function AvisoAlarmaCelular({ alarmas: { sinVer, vistas, marcar } }: { alarmas: AlarmasActivas }) {
@@ -17,9 +15,9 @@ export default function AvisoAlarmaCelular({ alarmas: { sinVer, vistas, marcar }
   return (
     <div role="alert" className="mx-3 mt-3 grid shrink-0 gap-2.5 rounded-lg border border-alta-borde bg-panel p-3 shadow-tarjeta md:hidden">
       <div className="flex items-center gap-2.5">
-        <CuadroAlarma />
+        <SimboloEstado prioridad="alta" tamano={20} aria-hidden="true" className="shrink-0" />
         <div className="min-w-0 flex-1 text-sm">
-          <b className="block font-semibold text-alta-texto">{g.titulo}</b>
+          <span className="hlc-texto-alta hlc-alarma--sin-reconocer block">{g.titulo}</span>
           {g.desde !== undefined && <span className="text-texto-2">{desdeTexto(g.desde)}</span>}
         </div>
         {sinVer.length > 1 && <Link to="/alarmas" className="inline-flex min-h-[44px] shrink-0 items-center px-1 text-sm font-semibold text-accion">+{sinVer.length - 1} más</Link>}

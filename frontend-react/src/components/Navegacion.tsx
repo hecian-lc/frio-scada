@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { IconoNav } from './Icono'
+import SimboloEstado from './SimboloEstado'
 import { cn } from '../lib/utils'
 import { pantallaDe, type Codigo } from '../lib/pantallas'
 import { useAuthStore, ROLE_LABEL } from '../store/auth'
@@ -20,9 +21,10 @@ const CELULAR: Partial<Record<Codigo, Codigo>> = { E1: 'A1', I1: 'C1' }
 
 const iniciales = (u: string) => u.split(/[\s._-]+/).filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase() || '?'
 
+// Alarmas sin ver: símbolo alta de la marca (cuadrado rojo «1») y la cantidad al lado, sobre el negro del menú
 const Contador = ({ n, className }: { n: number; className?: string }) => (
-  <span className={cn('grid h-[18px] min-w-[18px] place-items-center rounded-full bg-estado-alta px-1 text-xs font-bold text-estado-alta-sobre', className)}
-    aria-label={`${n} ${n === 1 ? 'alarma activa sin ver' : 'alarmas activas sin ver'}`}>{n}</span>
+  <span className={cn('inline-flex h-[18px] items-center gap-1 rounded-[4px] bg-navegador px-0.5 text-xs font-bold text-white', className)}
+    aria-label={`${n} ${n === 1 ? 'alarma activa sin ver' : 'alarmas activas sin ver'}`}><SimboloEstado prioridad="alta" aria-hidden="true" />{n}</span>
 )
 
 // Menú en negro mate a la izquierda desde 768 px, a todo el alto: 232 px (64 con ☰). Marca arriba, usuario abajo.
