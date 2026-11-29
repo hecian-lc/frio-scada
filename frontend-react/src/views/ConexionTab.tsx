@@ -76,7 +76,7 @@ function TailscaleCard({ replica }: { replica: boolean }) {
   return (
     <Panel titulo="Tailscale" accion={<span className="normal-case">{label}</span>}>
     <div className="space-y-3">
-      {err && <div className="text-sm text-destructive">{err}</div>}
+      {err && <div className="hlc-error text-sm">{err}</div>}
       {st?.state === 'Running' && (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
           <div><span className="text-muted-foreground">Tailnet: </span><strong>{st.tailnet || '—'}</strong></div>
@@ -183,16 +183,16 @@ function PlantLinkCard() {
           <div><span className="text-muted-foreground">En vivo: </span>{sync?.live ? 'conectado' : 'desconectado'}</div>
           <div><span className="text-muted-foreground">Última sync: </span>{ago == null ? '—' : `hace ${fmtLag(ago)}`}</div>
           <div><span className="text-muted-foreground">Atraso: </span>{fmtLag(sync?.lagSec ?? null)}</div>
-          {sync?.error && <div className="sm:col-span-2 text-destructive">Último error: {sync.error}</div>}
+          {sync?.error && <div className="hlc-error sm:col-span-2">Último error: {sync.error}</div>}
         </div>
       )}
       <div className="space-y-2">
         <Label>{link?.configured ? 'Cambiar código de enlace' : 'Código de enlace (se genera en la planta, Configuración → Réplicas)'}</Label>
         <textarea value={code} onChange={e => { setCode(e.target.value); setTest(null) }} rows={3}
-          className="w-full border border-borde-campo bg-placa px-3 py-2 text-xs font-mono" placeholder="FRIOR1-…" />
+          className="hlc-area font-mono text-xs" placeholder="FRIOR1-…" />
         {test && (test.ok
           ? <div className="text-sm">OK: {test.name} · {test.source} · histórico desde {test.oldest ? new Date(test.oldest).toLocaleDateString() : '—'}</div>
-          : <div className="text-sm text-destructive">{test.error}</div>)}
+          : <div className="hlc-error text-sm">{test.error}</div>)}
         <div className="flex justify-between">
           {link?.configured && !link.fromEnv
             ? <Button size="sm" variant="destructive" onClick={unlink}><Unlink className="h-3.5 w-3.5 mr-1" />Desvincular</Button>

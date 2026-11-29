@@ -58,3 +58,36 @@ describe('símbolos de estado unificados HECIAN LC', () => {
     }
   })
 })
+
+// Componentes de interfaz (repo de marca, css/hecian-componentes.css v0.6.0): copia sin cambios, conectada a los
+// tokens del portal y usada por los componentes base
+describe('componentes de interfaz HECIAN LC v0.6.0', () => {
+  it('el CSS copiado es el de la v0.6.0 y se importa después de los botones y antes de los tokens', () => {
+    expect(leer('./hecian-componentes.css')).toContain('HECIAN LC · componentes de interfaz · v0.6.0')
+    const main = leer('../main.tsx')
+    const i = main.indexOf("import './marca/hecian-componentes.css'")
+    expect(i).toBeGreaterThan(main.indexOf("import './marca/hecian-botones.css'"))
+    expect(i).toBeLessThan(main.indexOf("import './hmi/tokens.css'"))
+  })
+  it('las superficies de los componentes salen de los tokens del portal', () => {
+    const tokens = leer('../hmi/tokens.css')
+    for (const v of ['--hlc-fondo: var(--suelo)', '--hlc-panel: var(--panel)', '--hlc-texto: var(--texto)', '--hlc-linea-campo: var(--borde-campo)', '--hlc-sel-fondo: var(--seleccion)']) {
+      expect(tokens).toContain(v)
+    }
+  })
+  it('los componentes base usan las clases de la marca', () => {
+    const usa: Record<string, string> = {
+      'ui/input.tsx': 'hlc-entrada', 'ui/select.tsx': 'hlc-desplegable', 'ui/switch.tsx': 'hlc-interruptor',
+      'ui/tabs.tsx': 'hlc-sel--pestana', 'ui/table.tsx': 'hlc-tabla', 'ui/dialog.tsx': 'hlc-dialogo',
+      'ui/badge.tsx': 'hlc-insignia', 'ui/segmentado.tsx': 'hlc-segmentado', 'Panel.tsx': 'hlc-panel__banda',
+    }
+    for (const [f, cls] of Object.entries(usa)) expect(leer(`../components/${f}`), f).toContain(cls)
+  })
+  it('los errores de la aplicación no van en rojo', () => {
+    for (const f of ['../views/Login.tsx', '../views/Config.tsx', '../views/ConexionTab.tsx', '../views/Reportes.tsx', '../components/HojaEquipo.tsx', '../components/EditorProgramacion.tsx', '../App.tsx']) {
+      const src = leer(f)
+      expect(src, f).not.toMatch(/text-destructive|border-destructive|text-estado-alta/)
+    }
+    expect(leer('../main.tsx')).not.toContain('richColors')
+  })
+})

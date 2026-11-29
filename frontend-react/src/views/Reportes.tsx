@@ -45,7 +45,7 @@ function Envio({ admin }: { admin: boolean }) {
   }
 
   if (!admin) return <p className="text-sm text-texto-2">El reporte sale solo todos los días.</p>
-  if (!info) return err ? <p className="text-sm text-estado-alta">{err}</p> : null
+  if (!info) return err ? <p className="hlc-error text-sm">{err}</p> : null
   return (
     <Panel titulo="Envío automático"><div className="space-y-2 text-sm">
       <p className="text-texto-2">
@@ -78,12 +78,12 @@ function Envio({ admin }: { admin: boolean }) {
       </div>
       {envio && (
         <div>
-          {envio.historyError && <div className="text-estado-alta">No se pudo leer el historial: salió solo el aviso, sin PDF.</div>}
+          {envio.historyError && <div className="hlc-error">No se pudo leer el historial: salió solo el aviso, sin PDF.</div>}
           <div>Correo: {resultado(envio.correo)}</div>
           <div>Telegram: {resultado(envio.telegram)}</div>
         </div>
       )}
-      {err && <p className="text-estado-alta">{err}</p>}
+      {err && <p className="hlc-error">{err}</p>}
     </div></Panel>
   )
 }
@@ -124,14 +124,14 @@ export default function Reportes() {
         </div>
       </Panel>
       <div className="flex flex-wrap items-center gap-2">
-        <select aria-label="Tipo de reporte" value={tipo} onChange={(e) => setTipo(e.target.value as Tipo)} className="toque border border-borde-campo bg-placa px-2 text-sm">
+        <select aria-label="Tipo de reporte" value={tipo} onChange={(e) => setTipo(e.target.value as Tipo)} className="hlc-desplegable w-auto max-md:min-h-[44px]">
           <option value="dia">Diario</option><option value="semana">Semanal</option><option value="mes">Mensual</option>
         </select>
         <input type="date" aria-label={tipo === 'dia' ? 'Día del reporte' : tipo === 'semana' ? 'Un día de la semana' : 'Un día del mes'} title={tipo === 'dia' ? undefined : `Cualquier día ${tipo === 'semana' ? 'de la semana' : 'del mes'} que querés`} value={fecha} max={dia} min="2000-01-01" onChange={(e) => setFecha(e.target.value)}
-          className="toque border border-borde-campo bg-placa px-2 text-sm" />
+          className="hlc-entrada w-auto max-md:min-h-[44px]" />
         <Button className="flex-1" onClick={descargar} disabled={busy || !fecha}>{busy ? 'Generando…' : 'Descargar PDF'}</Button>
       </div>
-      {err && <p className="text-sm text-estado-alta">{err}</p>}
+      {err && <p className="hlc-error text-sm">{err}</p>}
       <Envio admin={admin} />
     </div>
   )

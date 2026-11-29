@@ -99,7 +99,7 @@ export default function BrandingTab() {
             <div className="border border-linea bg-white px-4 py-3">
               <img src={logo || b.logoUrl} alt="Logo" className="h-10 w-auto max-w-[240px] object-contain block" />
             </div>
-            <label className="inline-flex items-center gap-1.5 text-sm cursor-pointer border border-borde-campo bg-placa px-3 toque hover:bg-seleccion">
+            <label className="hlc-btn hlc-btn--secundario cursor-pointer max-md:[--alto:44px]">
               <Upload className="h-3.5 w-3.5" />Elegir archivo
               <input type="file" accept="image/png,image/jpeg" className="hidden" onChange={pick} />
             </label>
@@ -110,7 +110,7 @@ export default function BrandingTab() {
           <Label>Ícono de la pestaña (favicon) (PNG o JPG, máx. 256 KB)</Label>
           <div className="flex items-center gap-3 flex-wrap">
             <img src={favicon || b.faviconUrl} alt="Favicon" className="h-8 w-8 border border-linea bg-white object-contain" />
-            <label className="inline-flex items-center gap-1.5 text-sm cursor-pointer border border-borde-campo bg-placa px-3 toque hover:bg-seleccion">
+            <label className="hlc-btn hlc-btn--secundario cursor-pointer max-md:[--alto:44px]">
               <Upload className="h-3.5 w-3.5" />Elegir archivo
               <input type="file" accept="image/png,image/jpeg" className="hidden" onChange={pickFavicon} />
             </label>

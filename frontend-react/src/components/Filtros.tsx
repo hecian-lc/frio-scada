@@ -21,7 +21,7 @@ export function Filtros({ r, set, sinCamara }: { r: Rango; set: (r: Rango) => vo
         {PRESETS.map(p => <button key={p.id} className={chipCls(activo === p.id)} onClick={() => { setElegir(false); set({ ...r, ...p.rango() }) }}>{p.label}</button>)}
         <button className={chipCls(activo === 'fecha')} onClick={() => setElegir(true)}>Elegir fecha</button>
         {!sinCamara && (
-          <select aria-label="Cámara" className="toque border border-borde-campo bg-placa px-2 text-sm" value={r.camara} onChange={e => set({ ...r, camara: e.target.value })}>
+          <select aria-label="Cámara" className="hlc-desplegable w-auto max-md:min-h-[44px]" value={r.camara} onChange={e => set({ ...r, camara: e.target.value })}>
             <option value="">Todas las cámaras</option>
             {CAMARAS.map(c => <option key={c} value={c}>{nombreCamara(c)}</option>)}
           </select>

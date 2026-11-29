@@ -63,7 +63,7 @@ export default function HojaEquipo({ cam, g, onCerrar }: { cam: string; g: numbe
                 <Button className="h-auto py-2 flex-1 whitespace-normal" disabled={off || !minOk} onClick={() => pedir({ comando: 4, ...base, valor: min })}>Prender</Button>
                 <Button variant="outline" className="h-auto py-2 flex-1 whitespace-normal" disabled={off} onClick={() => pedir({ comando: 4, ...base, valor: 0 })}>Apagar</Button>
               </div>
-              {!minOk && <div className="text-xs text-estado-alta">{tope ? `Poné minutos enteros, de 1 a ${tope}` : 'Poné minutos enteros (1 o más)'}</div>}
+              {!minOk && <div className="hlc-error">{tope ? `Poné minutos enteros, de 1 a ${tope}` : 'Poné minutos enteros (1 o más)'}</div>}
             </div>
           </section>
         )}

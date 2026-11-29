@@ -33,7 +33,7 @@ class RouteErrorBoundary extends Component<{ children: ReactNode }, { error: Err
     if (this.state.error) {
       const msg = (this.state.error as Error).message
       return (
-        <div className="flex flex-col items-center justify-center h-full gap-3 text-destructive py-16">
+        <div className="hlc-aviso hlc-aviso--error mx-auto my-16 max-w-xl flex-col items-center">
           <div className="text-lg font-bold">Error al cargar la vista</div>
           <pre className="text-xs bg-muted p-3 max-w-xl overflow-auto">{msg}</pre>
           <Button variant="secondary" onClick={() => this.setState({ error: null })}>Reintentar</Button>
