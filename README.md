@@ -17,6 +17,8 @@ Monitoreo remoto de las cámaras frías C4/C5 de Unifrisa: PLC Schneider M241,
 lectura Modbus TCP de solo lectura -> MQTT/InfluxDB, con panel web.
 Instalación en servidor: ver [`packaging/README.md`](packaging/README.md).
 
+Demo con datos simulados: https://hecian-lc.github.io/frio-scada/demo/ (cualquier usuario y contraseña).
+
 ---
 
 ## Stack
