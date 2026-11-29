@@ -21,10 +21,14 @@ const CELULAR: Partial<Record<Codigo, Codigo>> = { E1: 'A1', I1: 'C1' }
 
 const iniciales = (u: string) => u.split(/[\s._-]+/).filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase() || '?'
 
-// Alarmas sin ver: símbolo alta de la marca (cuadrado rojo «1») y la cantidad al lado, sobre el negro del menú
+// Alarmas sin ver: símbolo alta de la marca (cuadrado rojo «1») con la cantidad en una burbuja arriba a la derecha,
+// como las notificaciones, para que no se lea «1 1» (el número del símbolo es la prioridad, no la cantidad)
 const Contador = ({ n, className }: { n: number; className?: string }) => (
-  <span className={cn('inline-flex h-[18px] items-center gap-1 rounded-[4px] bg-navegador px-0.5 text-xs font-bold text-white', className)}
-    aria-label={`${n} ${n === 1 ? 'alarma activa sin ver' : 'alarmas activas sin ver'}`}><SimboloEstado prioridad="alta" aria-hidden="true" />{n}</span>
+  <span className={cn('relative inline-flex h-[18px] items-center pr-3', className)}
+    aria-label={`${n} ${n === 1 ? 'alarma activa sin ver' : 'alarmas activas sin ver'}`}>
+    <SimboloEstado prioridad="alta" aria-hidden="true" />
+    <span aria-hidden="true" className="absolute -top-1.5 right-0 h-4 min-w-4 rounded-full bg-white px-1 text-center font-mono text-[10px] font-bold leading-4 text-navegador">{n}</span>
+  </span>
 )
 
 // Menú en negro mate a la izquierda desde 768 px, a todo el alto: 232 px (64 con ☰). Marca arriba, usuario abajo.
