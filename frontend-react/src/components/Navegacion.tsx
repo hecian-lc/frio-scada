@@ -21,15 +21,22 @@ const CELULAR: Partial<Record<Codigo, Codigo>> = { E1: 'A1', I1: 'C1' }
 
 const iniciales = (u: string) => u.split(/[\s._-]+/).filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase() || '?'
 
-// Alarmas sin ver: símbolo alta de la marca (cuadrado rojo «1») con la cantidad en una burbuja arriba a la derecha,
-// como las notificaciones, para que no se lea «1 1» (el número del símbolo es la prioridad, no la cantidad)
-const Contador = ({ n, className }: { n: number; className?: string }) => (
-  <span className={cn('relative inline-flex h-[18px] items-center pr-3', className)}
-    aria-label={`${n} ${n === 1 ? 'alarma activa sin ver' : 'alarmas activas sin ver'}`}>
-    <SimboloEstado prioridad="alta" aria-hidden="true" />
-    <span aria-hidden="true" className="absolute -top-1.5 right-0 h-4 min-w-4 rounded-full bg-white px-1 text-center font-mono text-[10px] font-bold leading-4 text-navegador">{n}</span>
-  </span>
-)
+// Alarmas sin ver. Junto al texto «Alarmas»: símbolo alta de la marca (cuadrado rojo «1») con la cantidad en una
+// burbuja arriba a la derecha, para que no se lea «1 1» (el número del símbolo es la prioridad, no la cantidad).
+// Sobre el ícono (menú compacto y barra del celular) va una sola marca, el símbolo de alarma alta: con símbolo y
+// burbuja encima de la campana se veía doble. La cantidad sigue en la barra superior y en el nombre accesible.
+const Contador = ({ n, sobreIcono, className }: { n: number; sobreIcono?: boolean; className?: string }) => {
+  const nombre = `${n} ${n === 1 ? 'alarma activa sin ver' : 'alarmas activas sin ver'}`
+  if (sobreIcono) return (
+    <span aria-label={nombre} className={cn('inline-flex rounded-[3px] ring-2 ring-navegador', className)}><SimboloEstado prioridad="alta" aria-hidden="true" /></span>
+  )
+  return (
+    <span className={cn('relative inline-flex h-[18px] items-center pr-3', className)} aria-label={nombre}>
+      <SimboloEstado prioridad="alta" aria-hidden="true" />
+      <span aria-hidden="true" className="absolute -top-1.5 right-0 h-4 min-w-4 rounded-full bg-white px-1 text-center font-mono text-[10px] font-bold leading-4 text-navegador">{n}</span>
+    </span>
+  )
+}
 
 // Menú en negro mate a la izquierda desde 768 px, a todo el alto: 232 px (64 con ☰). Marca arriba, usuario abajo.
 export function NavegadorPc({ compacto, sinVer }: { compacto: boolean; sinVer: number }) {
@@ -58,7 +65,7 @@ export function NavegadorPc({ compacto, sinVer }: { compacto: boolean; sinVer: n
               compacto && 'justify-center px-0', on ? 'bg-barra-activo font-semibold text-barra-activo-texto' : 'hover:bg-marco-2 hover:text-white')}>
             <IconoNav nombre={i.icono} size={18} />
             <span className={compacto ? 'sr-only' : 'flex-1'}>{i.label}</span>
-            {i.codigo === 'A1' && sinVer > 0 && <Contador n={sinVer} className={compacto ? 'absolute right-0.5 top-0.5' : ''} />}
+            {i.codigo === 'A1' && sinVer > 0 && <Contador n={sinVer} sobreIcono={compacto} className={compacto ? 'absolute right-1 top-1' : ''} />}
           </Link>
         )
       })}
@@ -87,7 +94,7 @@ export function NavegadorCelular({ sinVer }: { sinVer: number }) {
               on ? 'border-accion font-semibold text-accion' : 'border-transparent text-texto-2')}>
             <IconoNav nombre={i.icono} />
             {i.label}
-            {i.codigo === 'A1' && sinVer > 0 && <Contador n={sinVer} className="absolute left-[calc(50%+6px)] top-[6px]" />}
+            {i.codigo === 'A1' && sinVer > 0 && <Contador n={sinVer} sobreIcono className="absolute left-[calc(50%+4px)] top-[4px]" />}
           </Link>
         )
       })}
