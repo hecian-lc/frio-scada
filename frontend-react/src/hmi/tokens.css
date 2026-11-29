@@ -4,7 +4,9 @@
    (--estado-*) significan una sola cosa cada uno y no se usan para botones, gráficos ni marca.
    Marca HECIAN LC v0.1.0 (2026-11-26, piloto): marco y menú en negro mate, acción en azul profundo (claro) y cian
    (oscuro), foco cian oscuro. Las variables --hlc-* de src/marca/ se conectan acá abajo («Puente con la marca»).
-   Los colores de los equipos no cambian; los de estado vienen de src/marca/hecian-estados.css (símbolos unificados).
+   Los de estado vienen de src/marca/hecian-estados.css (símbolos unificados). Equipo enfriando (en marcha) en el verde
+   de IEC 60073, el mismo que --hlc-estado-marcha de la marca v0.7.0 (lo comprueba contraste.test.ts); descongelando
+   en el azul que antes tenía frío, para no quedar al lado de un verde parecido.
    Nivel de color 2 (decisión del 2026-11-09): el tono de marca va en el marco, la interacción y las series
    de los gráficos; suelo y paneles con un tinte apenas de ese tono. Estos valores son los del monitor de energía
    (azul de Tecno Electric, marco #12305A y acción #1F5FAF): en otro proyecto se cambia el tono y se mantienen
@@ -80,8 +82,8 @@
   --estado-contorno: var(--hlc-estado-contorno);        /* contorno de los rellenos naranja y amarillo */
   --estado-sobre: var(--hlc-estado-media-num);          /* el «2» y el «3» */
 
-  /* equipos (proyecto frio-scada) */
-  --eq-frio: #1F5FAF; --eq-desc: #138A8A; --eq-escurre: #9CC3EB; --eq-escurre-borde: #1F5FAF; --eq-manual: #5C7591;
+  /* equipos (proyecto frio-scada): enfriando = verde de marcha IEC 60073 (marca v0.7.0) */
+  --eq-frio: #1E7B34; --eq-desc: #1F5FAF; --eq-escurre: #9CC3EB; --eq-escurre-borde: #1F5FAF; --eq-manual: #5C7591;
   --eq-sobre: #FFFFFF; --eq-sobre-claro: #0B3B6E;
 
   /* tipografía */
@@ -129,7 +131,7 @@
     --rango: #3D5677; --rango-fondo: #1E3138;
     --serie-1: #6FA8EE; --serie-2: #3DBDB5; --serie-3: #A3B4CA; --serie-4: #C9DCF3;
     --relleno-1: #5B95DD; --relleno-2: #2E8D87; --relleno-3: #2D5A8E; --relleno-4: #34475E;
-    --eq-frio: #5B95DD; --eq-desc: #2E9C95; --eq-escurre: #2D5A8E; --eq-escurre-borde: #5B95DD; --eq-manual: #7A8FA8;
+    --eq-frio: #3FB950; --eq-desc: #5B95DD; --eq-escurre: #2D5A8E; --eq-escurre-borde: #5B95DD; --eq-manual: #7A8FA8;
     --eq-sobre: #0A1A31; --eq-sobre-claro: #E6EDF6;
     --linea-boton: #3A4A60; --alta-suave: #3A1A1D; --alta-texto: #FFA3A6; --alta-borde: #7A2E31; --ok-suave: #12301F; --ok-texto: #7FD8A4; --aviso-suave: #33260F; --aviso-borde: #8A6420; --aviso-texto: #F2C46D; --eq-apagado: #2A3646; --navegador-texto: #B8C8DD; --sombra-tarjeta: none;
     color-scheme: dark;
@@ -146,7 +148,7 @@
   --rango: #3D5677; --rango-fondo: #1E3138;
   --serie-1: #6FA8EE; --serie-2: #3DBDB5; --serie-3: #A3B4CA; --serie-4: #C9DCF3;
   --relleno-1: #5B95DD; --relleno-2: #2E8D87; --relleno-3: #2D5A8E; --relleno-4: #34475E;
-  --eq-frio: #5B95DD; --eq-desc: #2E9C95; --eq-escurre: #2D5A8E; --eq-escurre-borde: #5B95DD; --eq-manual: #7A8FA8;
+  --eq-frio: #3FB950; --eq-desc: #5B95DD; --eq-escurre: #2D5A8E; --eq-escurre-borde: #5B95DD; --eq-manual: #7A8FA8;
   --eq-sobre: #0A1A31; --eq-sobre-claro: #E6EDF6;
   --linea-boton: #3A4A60; --alta-suave: #3A1A1D; --alta-texto: #FFA3A6; --alta-borde: #7A2E31; --ok-suave: #12301F; --ok-texto: #7FD8A4; --aviso-suave: #33260F; --aviso-borde: #8A6420; --aviso-texto: #F2C46D; --eq-apagado: #2A3646; --navegador-texto: #B8C8DD; --sombra-tarjeta: none;
   color-scheme: dark;
@@ -195,7 +197,7 @@ body {
     --accion: #1F3A68; --rango: #BFD6EE; --rango-fondo: #E6F1F0;
     --serie-1: #1F5FAF; --serie-2: #138A8A; --serie-3: #5C7591; --serie-4: #0B3B6E;
     --relleno-1: #1F5FAF; --relleno-2: #6FB3AE; --relleno-3: #9CC3EB; --relleno-4: #CFDCEA;
-    --eq-frio: #1F5FAF; --eq-desc: #138A8A; --eq-escurre: #9CC3EB; --eq-escurre-borde: #1F5FAF; --eq-manual: #5C7591;
+    --eq-frio: #1E7B34; --eq-desc: #1F5FAF; --eq-escurre: #9CC3EB; --eq-escurre-borde: #1F5FAF; --eq-manual: #5C7591;
     --eq-sobre: #FFFFFF; --eq-sobre-claro: #0B3B6E;
     --navegador: #0F2A4D; --linea-boton: #D5DBE4; --alta-suave: #FDECEC; --alta-texto: #B42318; --alta-borde: #F3B8B5; --ok-suave: #EAF7EF; --ok-texto: #17663A; --aviso-suave: #FFF7E6; --aviso-borde: #F2C46D; --aviso-texto: #5C3A00; --eq-apagado: #E4E8EE; --navegador-texto: #C9D8EC; --sombra-tarjeta: none;
     color-scheme: light;

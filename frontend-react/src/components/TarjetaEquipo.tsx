@@ -34,7 +34,7 @@ export default function TarjetaEquipo({ estado, cam, g, hayDatos, atenuado, perm
         {SALIDAS.map(([k, l, n]) => {
           if (!hayDatos) return <span key={k} aria-label={`${n}: sin datos`} className="h-[24px] w-[52px] animate-pulse rounded-[6px] bg-fila-total" />
           const on = num(estado, `${cam}.G${g}.${k}`) === 1
-          return <span key={k} aria-label={`${n}: ${on ? 'en marcha' : 'parado'}`} className={cn('inline-flex h-[24px] items-center rounded-[6px] px-2 text-xs font-semibold', on ? (k === 'res' && desc ? 'bg-eq-desc text-accion-texto' : 'bg-accion text-accion-texto') : 'bg-fila-total text-texto-2')}>{l}</span>
+          return <span key={k} aria-label={`${n}: ${on ? 'en marcha' : 'parado'}`} className={cn('inline-flex h-[24px] items-center rounded-[6px] px-2 text-xs font-semibold', on ? (k === 'res' && desc ? 'bg-eq-desc text-eq-sobre' : 'bg-eq-frio text-eq-sobre') : 'bg-fila-total text-texto-2')}>{l}</span>
         })}
       </div>
       <dl className="mt-3 space-y-1 text-sm">

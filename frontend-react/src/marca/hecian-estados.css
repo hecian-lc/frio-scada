@@ -1,6 +1,7 @@
 /* HECIAN LC · colores y símbolos de estado (alarmas y calidad del dato) · generado por estados/fuente/generar.py
    Mismos valores que la guía HMI industrial. Cada color significa una sola cosa y nunca va en botones, gráficos,
-   marca ni errores de la aplicación. Sin verde para «todo bien». Todo estado se distingue también por forma y texto. */
+   marca ni errores de la aplicación. Verde solo para equipo en marcha / interruptor cerrado (IEC 60073), siempre
+   con relleno o texto que lo distinga sin color. Todo estado se distingue también por forma y texto. */
 :root {
   --hlc-estado-alta: #C4122F;
   --hlc-estado-alta-trazo: #C4122F;
@@ -16,6 +17,8 @@
   --hlc-estado-invalido-num: #FFFFFF;
   --hlc-estado-contorno: #1D2228;
   --hlc-estado-neutro: #6B7177;
+  --hlc-estado-marcha: #1E7B34;
+  --hlc-estado-marcha-num: #FFFFFF;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -33,6 +36,8 @@
     --hlc-estado-invalido-num: #121417;
     --hlc-estado-contorno: #121417;
     --hlc-estado-neutro: #9AA1A8;
+    --hlc-estado-marcha: #3FB950;
+    --hlc-estado-marcha-num: #121417;
   }
 }
 :root[data-theme="dark"] {
@@ -50,6 +55,8 @@
   --hlc-estado-invalido-num: #121417;
   --hlc-estado-contorno: #121417;
   --hlc-estado-neutro: #9AA1A8;
+  --hlc-estado-marcha: #3FB950;
+  --hlc-estado-marcha-num: #121417;
 }
 @media print {
   :root, :root[data-theme="dark"] {
@@ -67,6 +74,8 @@
     --hlc-estado-invalido-num: #FFFFFF;
     --hlc-estado-contorno: #1D2228;
     --hlc-estado-neutro: #6B7177;
+    --hlc-estado-marcha: #1E7B34;
+    --hlc-estado-marcha-num: #FFFFFF;
   }
 }
 
@@ -81,3 +90,5 @@
 /* Texto de estado: solo alta y dato no válido pueden ir como color de texto sobre el panel. */
 .hlc-texto-alta { color: var(--hlc-estado-alta-trazo); }
 .hlc-texto-invalido { color: var(--hlc-estado-invalido-trazo); }
+/* Marcha / cerrado (IEC 60073): relleno verde con la letra encima en --hlc-estado-marcha-num. */
+.hlc-marcha { background: var(--hlc-estado-marcha); color: var(--hlc-estado-marcha-num); }

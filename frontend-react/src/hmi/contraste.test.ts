@@ -74,6 +74,10 @@ describe('colores de estado de la marca sobre el panel', () => {
       for (const k of ['--hlc-estado-alta', '--hlc-estado-invalido']) expect(contraste(valor(bloque, k), TOKENS[tema]['--panel'])).toBeGreaterThanOrEqual(3)
     })
   }
+  it('enfriando (equipo en marcha) usa el verde de IEC 60073 de la marca en los dos temas', () => {
+    expect(TOKENS.claro['--eq-frio']).toBe(valor(claro, '--hlc-estado-marcha'))
+    expect(TOKENS.oscuro['--eq-frio']).toBe(valor(oscuro, '--hlc-estado-marcha'))
+  })
   it('tokens.css no redefine los colores de estado: los toma de la marca', () => {
     const tokens = readFileSync(new URL('./tokens.css', import.meta.url), 'utf8')
     expect(tokens).not.toMatch(/--estado-[a-z-]+:\s*#/)
