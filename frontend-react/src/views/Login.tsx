@@ -47,6 +47,9 @@ export default function Login() {
           {subtitulo && <p className="text-base text-texto-2">{subtitulo}</p>}
         </div>
 
+          {import.meta.env.VITE_DEMO === '1' && (
+            <p className="hlc-aviso hlc-aviso--destacado mb-4">Demo con datos simulados: entrá con cualquier usuario y contraseña.</p>
+          )}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1.5">
               <Label htmlFor="username" className="text-sm">Usuario</Label>

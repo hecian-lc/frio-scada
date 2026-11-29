@@ -1,6 +1,6 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
+import { BrowserRouter, HashRouter } from 'react-router-dom'
 import { ThemeProvider } from './lib/theme'
 import { Toaster } from 'sonner'
 import App from './App'
@@ -19,9 +19,14 @@ import './marca/hecian-estados.css'    // símbolos de estado unificados (alarma
 import './hmi/tokens.css'
 import './index.css'
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+// Demo público en GitHub Pages: rutas con # (Pages no reescribe al index.html), sin service worker y con el simulador
+// de src/demo/ en lugar del servidor. En el build de planta VITE_DEMO no está y el simulador no entra al bundle.
+const DEMO = import.meta.env.VITE_DEMO === '1'
+const Router = DEMO ? HashRouter : BrowserRouter
+
+const montar = () => ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <Router>
       <ThemeProvider>
         <App />
         {/* Avisos flotantes de la marca (.hlc-aviso): mensajes de la app, sin rojo ni verde; el error lleva borde de 2 px */}
@@ -30,12 +35,14 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
           title: "font-semibold", description: "text-texto-2",
         } }} />
       </ThemeProvider>
-    </BrowserRouter>
+    </Router>
   </React.StrictMode>
 )
+if (DEMO) import('./demo/instalar').then(montar)
+else montar()
 
 // PWA: registrar el service worker (instalable + shell offline)
-if ('serviceWorker' in navigator) {
+if (!DEMO && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(() => { /* PWA opcional */ })
   })

@@ -14,6 +14,14 @@ El estado del PLC llega por **MQTT sobre WebSocket** (`/mqtt`): `frio/estado`
 `src/store/camaras.ts`). La REST (`/api`) se usa para login, configuración,
 historial (eventos, descongelados, tramos), mandos a distancia y reportes.
 
+## Demo público
+
+`npm run build:demo` compila en modo `demo` (`.env.demo`) bajo `/frio-scada/demo/`: el simulador de `src/demo/`
+responde `/api` y genera el estado de dos cámaras a partir de la hora (descongelados, alarma, compresores), con rutas
+con `#`, sin service worker y marca genérica. En el build de planta el simulador no entra al bundle.
+`.github/workflows/demo.yml` lo publica en GitHub Pages en cada push a `main`:
+https://hecian-lc.github.io/frio-scada/demo/ (cualquier usuario y contraseña).
+
 ## Estructura
 
 ```

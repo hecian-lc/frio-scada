@@ -1,0 +1,65 @@
+name: Demo
+
+# Demo público del portal con datos simulados en https://hecian-lc.github.io/frio-scada/demo/
+# Compila el frontend en modo «demo» (frontend-react/.env.demo: simulador de src/demo/, sin servidor ni PLC, marca
+# genérica) y lo publica en GitHub Pages. La raíz del sitio solo redirige a demo/.
+
+on:
+  push:
+    branches: [main]
+    paths: ['frontend-react/**', '.github/workflows/demo.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  compilar:
+    name: Compilar demo
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend-react
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: frontend-react/package-lock.json
+
+      - run: npm ci --ignore-scripts
+      - run: npm run build:demo
+
+      - name: Armar el sitio
+        run: |
+          mkdir -p ../sitio
+          cp -r dist-demo ../sitio/demo
+          cat > ../sitio/index.html <<'HTML'
+          <!doctype html>
+          <html lang="es"><head><meta charset="utf-8"><title>Frío SCADA · demo</title>
+          <meta http-equiv="refresh" content="0; url=demo/"><link rel="canonical" href="demo/"></head>
+          <body><a href="demo/">Ir al demo</a></body></html>
+          HTML
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sitio
+
+  publicar:
+    name: Publicar en Pages
+    needs: compilar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}demo/
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4

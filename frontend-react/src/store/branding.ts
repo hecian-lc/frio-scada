@@ -44,16 +44,23 @@ function fromServer(b: Partial<Branding>): Branding {
   return { ...merged, logoUrl: rebase(merged.logoUrl), faviconUrl: rebase(merged.faviconUrl) }
 }
 
+// Demo público: sin el distribuidor ni el logo de ningún cliente; logo y favicon con el isotipo HECIAN LC
+const DEMO = import.meta.env.VITE_DEMO === '1'
+const BASE: Branding = DEMO
+  ? { ...DEFAULT_BRANDING, name: 'Cámaras demo', subtitle: 'Demostración con datos simulados de dos cámaras frías.', footer: '',
+      logoUrl: `${import.meta.env.BASE_URL}favicon.svg`, faviconUrl: `${import.meta.env.BASE_URL}favicon.svg` }
+  : DEFAULT_BRANDING
+
 // La última marca vista queda en el navegador para arrancar con ella: evita
 // que el login muestre un instante el nombre y el logo por defecto.
-const CACHE_KEY = 'frio-branding'
+const CACHE_KEY = DEMO ? 'frio-branding-demo' : 'frio-branding'  // github.io comparte el origen entre proyectos
 
 function cached(): Branding {
   try {
     const raw = localStorage.getItem(CACHE_KEY)
-    if (raw) return { ...DEFAULT_BRANDING, ...JSON.parse(raw) }
+    if (raw) return { ...BASE, ...JSON.parse(raw) }
   } catch { /* sin storage o JSON roto: por defecto */ }
-  return DEFAULT_BRANDING
+  return BASE
 }
 
 function setIcons(href: string) {
@@ -114,7 +121,7 @@ export const useBrandingStore = create<BrandingState>((set, get) => ({
   },
 
   reset: async () => {
-    if (MODE === 'mock') { set(DEFAULT_BRANDING); apply(DEFAULT_BRANDING); return { ok: true } }
+    if (MODE === 'mock') { set(BASE); apply(BASE); return { ok: true } }
     try {
       const r = await authFetch(`${API_BASE}/branding`, { method: 'DELETE' })
       const d = await r.json().catch(() => null)
