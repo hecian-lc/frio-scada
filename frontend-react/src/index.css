@@ -59,3 +59,6 @@ body .driver-popover, body .driver-popover * { font-family: "Inter", system-ui, 
 .driver-popover-arrow-side-right.driver-popover-arrow { border-right-color: var(--card); }
 body .driver-popover-footer button:hover, body .driver-popover-footer button:focus { background: var(--hlc-sec-hover); color: var(--hlc-sec-texto); }
 body .driver-popover-footer .driver-popover-next-btn:hover, body .driver-popover-footer .driver-popover-next-btn:focus { background: var(--accion-hover); color: var(--primary-foreground); }
+
+/* Tabla dentro de un panel sin relleno ([&>div]:p-0): el borde lo pone el panel, no la tabla */
+.hlc-panel__cuerpo > .hlc-tabla-marco { border: 0; border-radius: 0; }

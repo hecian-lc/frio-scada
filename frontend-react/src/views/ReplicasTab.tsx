@@ -86,7 +86,7 @@ export default function ReplicasTab() {
           ) : (
             <div className="space-y-2">
               <p className="text-sm">Pegá este código en la réplica (Configuración → Conexión). <strong>Se muestra una sola vez.</strong></p>
-              <textarea readOnly value={code} rows={4} className="w-full border border-borde-campo bg-fila-total px-3 py-2 text-xs font-mono" />
+              <textarea readOnly value={code} rows={4} className="hlc-area font-mono text-xs" />
             </div>
           )}
           <DialogFooter>

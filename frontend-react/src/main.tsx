@@ -14,6 +14,7 @@ import '@fontsource/jetbrains-mono/400.css'
 import '@fontsource/jetbrains-mono/500.css'
 import './marca/colores.css'          // HECIAN LC marca v0.1.0: antes que los tokens, que la conectan con el portal
 import './marca/hecian-botones.css'
+import './marca/hecian-componentes.css' // componentes de interfaz (marca v0.6.0): campos, selectores, tablas, paneles, diálogos y avisos
 import './marca/hecian-estados.css'    // símbolos de estado unificados (alarmas y calidad del dato)
 import './hmi/tokens.css'
 import './index.css'
@@ -23,7 +24,11 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     <BrowserRouter>
       <ThemeProvider>
         <App />
-        <Toaster richColors position="top-right" />
+        {/* Avisos flotantes de la marca (.hlc-aviso): mensajes de la app, sin rojo ni verde; el error lleva borde de 2 px */}
+        <Toaster position="top-right" toastOptions={{ unstyled: true, classNames: {
+          toast: "hlc-aviso w-full items-center [box-shadow:var(--hlc-sombra)]", error: "hlc-aviso--error",
+          title: "font-semibold", description: "text-texto-2",
+        } }} />
       </ThemeProvider>
     </BrowserRouter>
   </React.StrictMode>

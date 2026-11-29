@@ -58,7 +58,7 @@ export default function Login() {
                   value={user}
                   onChange={e => { setUser(e.target.value); setError('') }}
                   autoComplete="username"
-                  className={`h-11 rounded-md border-borde-campo text-base pl-10 ${error ? 'border-destructive' : ''}`}
+                  className="h-11 text-base pl-10" aria-invalid={!!error} aria-describedby={error ? "login-error" : undefined}
                   placeholder="usuario"
                 />
               </div>
@@ -74,7 +74,7 @@ export default function Login() {
                   value={pass}
                   onChange={e => { setPass(e.target.value); setError('') }}
                   autoComplete="current-password"
-                  className={`h-11 rounded-md border-borde-campo text-base pl-10 pr-10 ${error ? 'border-destructive' : ''}`}
+                  className="h-11 text-base pl-10 pr-10" aria-invalid={!!error} aria-describedby={error ? "login-error" : undefined}
                   placeholder="••••••••"
                 />
                 <button type="button" onClick={() => setShowPass(v => !v)} tabIndex={-1}
@@ -86,7 +86,7 @@ export default function Login() {
             </div>
 
             {error && (
-              <p className="text-destructive text-sm text-center">{error}</p>
+              <p id="login-error" role="alert" className="hlc-error justify-center text-sm">{error}</p>
             )}
 
             <Button type="submit" size="tactil" className="w-full" disabled={!user || !pass || loading}>

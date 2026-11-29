@@ -22,7 +22,7 @@ function Linea({ titulo, r }: { titulo: string; r?: Resultado }) {
     <div className="flex flex-wrap items-baseline justify-between gap-x-3 text-sm">
       <span className="font-medium">{titulo}</span>
       {!r ? <span className="text-muted-foreground">todavía no hay copias</span>
-        : <span className={r.ok ? undefined : 'text-destructive'}>
+        : <span className={r.ok ? undefined : "hlc-error inline-flex"}>
             {r.ok ? 'bien' : 'falló'} · {fechaHora(r.ts).slice(0, 17)} · {r.detalle}
             {!r.ok && r.ultimaOk ? ` (la última buena: ${fechaHora(r.ultimaOk).slice(0, 10)})` : ''}
           </span>}
@@ -101,7 +101,7 @@ export default function CopiasTab() {
             <li>En la terminal aparece un texto entre <code>---&gt;</code> y <code>&lt;---</code> que empieza con <code>{'{'}</code> y termina con <code>{'}'}</code>. Copialo entero y pegalo acá:</li>
           </ol>
           <textarea value={token} onChange={ev => setToken(ev.target.value)} rows={3} placeholder='{"access_token":"…","refresh_token":"…",…}'
-            className="mt-2 w-full border border-borde-campo bg-placa p-2 font-mono text-xs" />
+            className="hlc-area mt-2 font-mono text-xs" />
           <Button size="sm" className="mt-1" disabled={ocupado || !token.trim()} onClick={async () => { if (await guardar({ drive: { token, activo: true } }, 'Cuenta de Google Drive conectada')) setToken('') }}>Conectar</Button>
         </details>
         <div className="flex flex-wrap items-end gap-2">

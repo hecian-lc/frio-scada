@@ -39,7 +39,7 @@ export default function Config() {
   // Sin gate de contraseña propio: la ruta /config ya es solo-admin (por rol).
 
   if (store.error) {
-    return <div className="text-center text-destructive py-16">Error al cargar configuración: {store.error}</div>
+    return <div className="hlc-aviso hlc-aviso--error mx-auto my-16 max-w-xl">Error al cargar configuración: {store.error}</div>
   }
 
   if (!store.config) {
@@ -299,7 +299,7 @@ function TelegramTab() {
           {buscando ? <Loader2 className="h-3.5 w-3.5 mr-1 animate-spin" /> : <Search className="h-3.5 w-3.5 mr-1" />}
           Buscar chats del bot
         </Button>
-        {chatsErr && <p className="text-xs text-destructive">{chatsErr}</p>}
+        {chatsErr && <p className="hlc-error">{chatsErr}</p>}
         {chats && chats.length === 0 && <p className="text-sm text-muted-foreground">El bot todavía no vio ningún chat. Escribí /start@NombreDelBot en el grupo y volvé a buscar.</p>}
         {chats && chats.length > 0 && (
           <ul className="divide-y divide-linea-fila border border-linea">
@@ -317,7 +317,7 @@ function TelegramTab() {
             ))}
           </ul>
         )}
-        {err && <p className="text-xs text-destructive">{err}</p>}
+        {err && <p className="hlc-error">{err}</p>}
         <ol className="text-sm text-muted-foreground list-decimal pl-5 space-y-1">
           <li>Creá el bot con @BotFather (<code>/newbot</code>) y copiá el token.</li>
           <li>Agregá el bot al grupo, o escribile un mensaje.</li>

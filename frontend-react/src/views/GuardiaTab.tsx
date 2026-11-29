@@ -94,7 +94,7 @@ export default function GuardiaTab() {
               <Label htmlFor={`inst-${tipo}`}>{mayus(a.texto)}</Label>
               <textarea id={`inst-${tipo}`} rows={3} maxLength={300} value={inst[tipo] ?? ''} placeholder={a.accion}
                 onChange={e => setInst({ ...inst, [tipo]: e.target.value })}
-                className="w-full border border-borde-campo bg-placa px-3 py-2 text-sm placeholder:text-muted-foreground disabled:opacity-50" />
+                className="hlc-area" />
               <Button variant="outline" size="sm" className="min-h-[44px] md:min-h-0" onClick={() => setInst({ ...inst, [tipo]: '' })}>Usar la de fábrica</Button>
             </div>
           )

@@ -1,42 +1,38 @@
 import * as React from 'react'
 import { cn } from '@/lib/utils'
 
+// Tabla de la marca HECIAN LC (.hlc-tabla-marco + .hlc-tabla): encabezado fijo en versalitas, filas de 13 px,
+// números a la derecha con .hlc-num y fila elegida con aria-selected="true".
 export const Table = React.forwardRef<HTMLTableElement, React.HTMLAttributes<HTMLTableElement>>(
   ({ className, ...props }, ref) => (
-    <div className="relative w-full overflow-auto">
-      <table ref={ref} className={cn('w-full caption-bottom text-base', className)} {...props} />
+    <div className="hlc-tabla-marco">
+      <table ref={ref} className={cn('hlc-tabla', className)} {...props} />
     </div>
   )
 )
 Table.displayName = 'Table'
 
 export const TableHeader = React.forwardRef<HTMLTableSectionElement, React.HTMLAttributes<HTMLTableSectionElement>>(
-  ({ className, ...props }, ref) => <thead ref={ref} className={cn('[&_tr]:border-b [&_tr]:border-linea', className)} {...props} />
+  (props, ref) => <thead ref={ref} {...props} />
 )
 TableHeader.displayName = 'TableHeader'
 
 export const TableBody = React.forwardRef<HTMLTableSectionElement, React.HTMLAttributes<HTMLTableSectionElement>>(
-  ({ className, ...props }, ref) => <tbody ref={ref} className={cn('[&_tr:last-child]:border-0', className)} {...props} />
+  (props, ref) => <tbody ref={ref} {...props} />
 )
 TableBody.displayName = 'TableBody'
 
 export const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTMLTableRowElement>>(
-  ({ className, ...props }, ref) => (
-    <tr ref={ref} className={cn('h-7 border-b border-linea-fila transition-colors hover:bg-fila-total data-[state=selected]:bg-muted', className)} {...props} />
-  )
+  (props, ref) => <tr ref={ref} {...props} />
 )
 TableRow.displayName = 'TableRow'
 
 export const TableHead = React.forwardRef<HTMLTableCellElement, React.ThHTMLAttributes<HTMLTableCellElement>>(
-  ({ className, ...props }, ref) => (
-    <th ref={ref} className={cn('h-8 px-2 text-left text-xs align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0', className)} {...props} />
-  )
+  (props, ref) => <th ref={ref} {...props} />
 )
 TableHead.displayName = 'TableHead'
 
 export const TableCell = React.forwardRef<HTMLTableCellElement, React.TdHTMLAttributes<HTMLTableCellElement>>(
-  ({ className, ...props }, ref) => (
-    <td ref={ref} className={cn('h-7 px-2 py-0 align-middle [&:has([role=checkbox])]:pr-0', className)} {...props} />
-  )
+  (props, ref) => <td ref={ref} {...props} />
 )
 TableCell.displayName = 'TableCell'

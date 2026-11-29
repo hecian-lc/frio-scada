@@ -167,6 +167,11 @@ body {
 :root:not([data-theme]), :root[data-theme] {
   --hlc-accion: var(--accion); --hlc-accion-hover: var(--accion-hover); --hlc-accion-activo: var(--accion-activo);
   --hlc-accion-texto: var(--accion-texto); --hlc-foco: var(--foco); --hlc-sec-fondo: var(--panel);
+  --hlc-terc-texto: var(--accion);
+  /* Componentes de interfaz (src/marca/hecian-componentes.css): superficies, texto y líneas de los tokens del portal */
+  --hlc-fondo: var(--suelo); --hlc-panel: var(--panel); --hlc-panel-2: var(--fila-total);
+  --hlc-texto: var(--texto); --hlc-texto-2: var(--texto-2);
+  --hlc-linea: var(--linea); --hlc-linea-campo: var(--borde-campo); --hlc-sel-fondo: var(--seleccion);
 }
 
 /* Foco visible en todo lo que se puede enfocar (WCAG 2.4.7). El !important pisa los «outline: none» viejos

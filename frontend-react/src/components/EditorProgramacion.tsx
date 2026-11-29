@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Card } from './ui/card'
 import { Button } from './ui/button'
+import { cn } from '../lib/utils'
 import { Input } from './ui/input'
 import { Switch } from './ui/switch'
 import { Confirmar, usePermiso, refrescarLuego } from './Confirmar'
 import { useCamarasStore } from '../store/camaras'
-import MarcaAlarma from './MarcaAlarma'
 import { CAMARAS, GRUPOS, HORARIOS, nombreCamara } from '../lib/camaras'
 import { campos, cambios, enviarMando, fraseConfirmacion, textoResultado, type Valor, type Pedido } from '../lib/mando'
 
@@ -119,7 +119,7 @@ export default function EditorProgramacion({ camaraFija, enDialogo, inicial, onE
                 {String(val(p + 'hora')).padStart(5, '0')} · {tiene(p + 'hab') ? (val(p + 'hab') ? 'habilitado' : 'deshabilitado') : ''} · etapa 1 {min('t1')} · etapa 2 {min('t2')}
               </span>}
               {editado && <span className="ml-auto text-xs font-semibold text-texto-2">cambios sin guardar</span>}
-              {conError && <span className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-estado-alta"><MarcaAlarma size={14} />revisar</span>}
+              {conError && <span className="hlc-error ml-auto">revisar</span>}
             </button>
             {abierto && <div className="mt-3 space-y-3">
             <div className="grid grid-cols-2 gap-3">
@@ -143,10 +143,10 @@ export default function EditorProgramacion({ camaraFija, enDialogo, inicial, onE
                       {GRUPOS.map((g, i) => (
                         <div key={g} className="flex min-w-0 items-center justify-between gap-2 border border-borde-campo px-2 py-1">
                           <span className="whitespace-nowrap text-sm">Equipo {g}</span>
-                          <div className="flex overflow-hidden border border-borde-campo" role="radiogroup" aria-label={`Etapa del equipo ${g}`}>
+                          <div className="hlc-segmentado" role="radiogroup" aria-label={`Etapa del equipo ${g}`}>
                             {(['1', '2'] as const).map(e => (
                               <button key={e} type="button" role="radio" aria-checked={s[i] === e} disabled={off} onClick={() => poner(i, e)}
-                                className={`toque min-w-[40px] px-2 text-sm font-semibold ${s[i] === e ? 'bg-accion text-accion-texto' : 'bg-placa text-texto-2'}`}>{e}</button>
+                                className={cn("hlc-sel min-w-[40px] max-md:min-h-[44px]", s[i] === e && "is-sel")}>{e}</button>
                             ))}
                           </div>
                         </div>
@@ -157,7 +157,7 @@ export default function EditorProgramacion({ camaraFija, enDialogo, inicial, onE
                     </div>
                   </>
                 })()}
-                {malos.has(p + 'etapas') && <div className="text-xs text-estado-alta">Tiene que haber al menos un equipo en cada etapa</div>}
+                {malos.has(p + 'etapas') && <div className="hlc-error">Tiene que haber al menos un equipo en cada etapa</div>}
               </fieldset>
             )}
             </div>}
@@ -182,7 +182,7 @@ export default function EditorProgramacion({ camaraFija, enDialogo, inicial, onE
         detalle={total === 0 && <ul className="max-h-[40vh] list-disc space-y-1 overflow-y-auto pl-5 text-sm">{listos.map(x => <li key={x.campo.id}>{frase(x.pedido!)}</li>)}</ul>}
         resultado={total === 0 ? null : (
           <ul className="max-h-[50vh] space-y-2 overflow-y-auto text-sm">
-            {hechos.map(h => <li key={h.id} className={h.ok ? '' : 'text-estado-alta'}><div>{h.texto}</div><b>{h.res}</b></li>)}
+            {hechos.map(h => <li key={h.id} className={h.ok ? "" : "hlc-error"}><div>{h.texto}</div><b>{h.res}</b></li>)}
             {corriendo && <li className="text-muted-foreground">Mandando el pedido {hechos.length + 1} de {total}…</li>}
           </ul>
         )}
